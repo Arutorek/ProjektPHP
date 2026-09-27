@@ -1,5 +1,5 @@
 <?php
-    require_once "Person.php";
+    require_once __DIR__ . "/Person.php";
 
 
     class Teacher extends Person {
@@ -20,7 +20,7 @@
             return <<<HTML
             <div class="teacher">
                 <h2>{$this->name}</h2>
-                <p>Wiek: {$this->wiek}</p>
+                <p>Wiek: {$this->age}</p>
                 <p>Przedmiot: {$this->subject}</p>
 </div>
 HTML;

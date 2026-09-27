@@ -15,4 +15,3 @@
         }
     }
 
-    echo "Plik Pearson.php";

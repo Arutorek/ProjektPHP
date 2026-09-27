@@ -7,11 +7,11 @@ body {
 .student, .teacher {
     border: 1px solid #333;
     padding: 15px;
-    margin: 10px, 0;
+    margin: 10px 0;
     width: 400px;
 }
 
 
-.student, .teacher, h2 {
+.student h2, .teacher h2 {
     margin: 0;
 }
