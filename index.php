@@ -1,39 +1,21 @@
 <?php
-    require_once "classes/Student.php";
-    require_once "classes/Teacher.php";
-
-    $student1 = new Student("Jan", 18, "ZSK");
-    $student2 = new Student("Anna", 17, "ZSŁ");
-    $teacher1 = new Teacher("Adam", 43, "Biologia");
+require 'common.php';
+$user = current_user();
+if ($user) redirect(['admin'=>'admin.php','teacher'=>'teacher.php','student'=>'student.php'][$user['role']]);
+$errors = [];
+if (is_post()) {
+    check_csrf();
+    $email = post('email'); $password = post('password');
+    $account = query('SELECT * FROM users WHERE email=?', [$email])->fetch();
+    if (!$account || !password_verify($password, $account['password'])) $errors[] = 'Nieprawidłowy e-mail lub hasło.';
+    elseif (!$account['active']) $errors[] = 'Najpierw aktywuj konto przez e-mail.';
+    else { session_regenerate_id(true); $_SESSION['user_id'] = $account['id']; redirect('index.php'); }
+}
+layout_start('Logowanie'); errors($errors);
 ?>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/style.css">
-    <title>Document</title>
-</head>
-<body>
-    <h1>Uczniowie</h1>
-    <h2>Informacje o użytkownikaxch</h2>
-
-    <?php
-        echo $student1->getInfo()."<br>";
-        echo $student2->getInfo()."<br>";
-    ?>
-    <h2>Nauczyciele</h2>
-    <?php
-        echo $teacher1->getInfo()."<br>";
-    ?>
-
-    <h2>Informacje HTML - HERDOC</h2>
-
-    <?php  
-        echo $studnet1->getHtml();
-        echo $student2->getHtml();
-        echo $teacher1->getHtml();
-    ?>
-</body>
-</html>
+<form method="post" class="panel narrow"><?= csrf() ?>
+    <label>E-mail<input type="email" name="email" required></label>
+    <label>Hasło<input type="password" name="password" required></label>
+    <button>Zaloguj</button><p>Nie masz konta? <a href="register.php">Zarejestruj się</a>.</p>
+</form>
+<?php layout_end(); ?>
